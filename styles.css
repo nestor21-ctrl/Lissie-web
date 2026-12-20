@@ -1,0 +1,101 @@
+@font-face {
+  font-family: GardenScript;
+  src: url('Caveat.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: GardenSerif;
+  src: url('Playfair.ttf') format('truetype');
+  font-style: italic;
+  font-display: swap;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: #15182c;
+  overflow: hidden;
+}
+body { min-height: 100vh; min-height: 100dvh; }
+.garden {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(180deg,#e49a78,#7a8050 52%,#263c20);
+}
+.garden canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#scene3d, #effects { background: transparent; }
+.film-vignette {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, transparent 46%, rgba(5,3,13,.22) 100%);
+}
+.caption {
+  position: absolute;
+  top: 14%;
+  left: 7%;
+  right: 7%;
+  text-align: center;
+  color: #fff8e7;
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: 0 2px 14px #3e1e17c0;
+}
+.caption span {
+  display: block;
+  font: italic clamp(24px, min(5.9vw,5.6vh), 52px)/1.2 GardenSerif, Georgia, serif;
+}
+.caption small {
+  display: block;
+  margin-top: 12px;
+  font: italic clamp(16px, min(4.3vw,3.6vh), 29px)/1.4 GardenSerif, Georgia, serif;
+}
+.ending {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 12%;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px) scale(.98);
+}
+.ending h1 {
+  margin: 0;
+  font: 700 clamp(64px, min(15vw,13vh), 132px)/.98 GardenScript, cursive;
+  letter-spacing: -.055em;
+  color: #fff8dc;
+  text-shadow: 0 0 5px #fff6e6, 0 0 20px #ffd69b, 0 0 44px #ff88a0;
+}
+.dedication {
+  margin: 14px 0 0;
+  opacity: 0;
+  transform: translateY(7px);
+  font: italic clamp(18px, min(4.6vw,3.5vh), 32px)/1.3 GardenSerif, Georgia, serif;
+  color: #fff7e4;
+  text-shadow: 0 0 11px #f9c8b1, 0 2px 6px #16101f, 0 0 22px #ffd1a8;
+}
+@media (max-width: 600px) {
+  .caption { top: 12%; }
+  .ending { top: 13%; }
+  .dedication { margin-top: 10px; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .caption { top: 8%; }
+  .ending { top: 8%; }
+  .ending h1 { font-size: clamp(42px, 12vh, 65px); }
+  .dedication { font-size: 16px; margin-top: 4px; }
+}
